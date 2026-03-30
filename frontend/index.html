@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+</head>
+<body>
+    <h1>Guess the Number!</h1>
+    <input type="number" id="userGuess" placeholder="Enter a number between 1 and 1000">
+    <button onclick="makeGuess()">Guess</button>
+    <p id="result"></p>
+    
+    <script>
+        function makeGuess() {
+            const userGuess = document.getElementById('userGuess').value;
+
+            fetch('http://localhost:5000/guess', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ number: parseInt(userGuess) }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('result').innerText = data.result;
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+            });
+        }
+    </script>
+</body>
+</html>
